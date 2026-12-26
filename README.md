@@ -71,6 +71,14 @@ If you prefer a single sidebar icon, drag the **SSH Hosts** view directly onto t
 
 ## Installation
 
+### Visual Studio Code Marketplace
+
+Install directly from the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=DamianoP.ssh-host-folders), or via the command line:
+
+```bash
+code --install-extension DamianoP.ssh-host-folders
+```
+
 ### Local Installation (No Build Step Required)
 
 1. Clone this repository into your VS Code extensions directory:
