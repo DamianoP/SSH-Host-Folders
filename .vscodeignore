@@ -1,0 +1,7 @@
+.agent/**
+.git/**
+.gitignore
+.DS_Store
+*.vsix
+.vscode/**
+.vscode-test/**

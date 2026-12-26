@@ -4,6 +4,7 @@
   "description": "Group SSH config hosts into collapsible folders in the VS Code sidebar using #FOLDER / #ENDFOLDER comments while keeping Remote-SSH workspace history.",
   "version": "0.1.0",
   "publisher": "DamianoP",
+  "icon": "resources/icon.png",
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
