@@ -1,0 +1,144 @@
+{
+  "name": "ssh-host-folders",
+  "displayName": "SSH Host Folders",
+  "description": "Group SSH config hosts into collapsible folders in the VS Code sidebar using #FOLDER / #ENDFOLDER comments while keeping Remote-SSH workspace history.",
+  "version": "0.1.0",
+  "publisher": "DamianoP",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DamianoP/SSH-Host-Folders.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DamianoP/SSH-Host-Folders/issues"
+  },
+  "homepage": "https://github.com/DamianoP/SSH-Host-Folders#readme",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ssh",
+    "remote",
+    "remote-ssh",
+    "folders",
+    "ssh-config",
+    "organizer"
+  ],
+  "activationEvents": [
+    "onView:sshFoldersView"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ssh-folders",
+          "title": "SSH Host Folders",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ssh-folders": [
+        {
+          "id": "sshFoldersView",
+          "name": "SSH Hosts"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sshFolders.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sshFolders.openConfig",
+        "title": "Open SSH Configuration File",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "sshFolders.connectCurrentWindow",
+        "title": "Connect in Current Window",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "sshFolders.connectNewWindow",
+        "title": "Connect in New Window",
+        "icon": "$(empty-window)"
+      },
+      {
+        "command": "sshFolders.openFolderCurrentWindow",
+        "title": "Open Folder in Current Window",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "sshFolders.openFolderNewWindow",
+        "title": "Open Folder in New Window",
+        "icon": "$(empty-window)"
+      },
+      {
+        "command": "sshFolders.deleteFolderFromHistory",
+        "title": "Remove from History",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sshFolders.goToConfigLine",
+        "title": "Reveal in SSH Config",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sshFolders.refresh",
+          "when": "view == sshFoldersView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sshFolders.openConfig",
+          "when": "view == sshFoldersView",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sshFolders.connectCurrentWindow",
+          "when": "view == sshFoldersView && viewItem == sshHost",
+          "group": "inline@1"
+        },
+        {
+          "command": "sshFolders.connectNewWindow",
+          "when": "view == sshFoldersView && viewItem == sshHost",
+          "group": "inline@2"
+        },
+        {
+          "command": "sshFolders.goToConfigLine",
+          "when": "view == sshFoldersView && viewItem == sshHost",
+          "group": "1_config@1"
+        },
+        {
+          "command": "sshFolders.openFolderCurrentWindow",
+          "when": "view == sshFoldersView && viewItem == sshRemoteFolder",
+          "group": "inline@1"
+        },
+        {
+          "command": "sshFolders.openFolderNewWindow",
+          "when": "view == sshFoldersView && viewItem == sshRemoteFolder",
+          "group": "inline@2"
+        },
+        {
+          "command": "sshFolders.deleteFolderFromHistory",
+          "when": "view == sshFoldersView && viewItem == sshRemoteFolder",
+          "group": "2_history@1"
+        }
+      ]
+    }
+  }
+}
